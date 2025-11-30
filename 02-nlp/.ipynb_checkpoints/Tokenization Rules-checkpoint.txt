@@ -1,0 +1,181 @@
+============================================================
+NLTK Sentence Tokenization Rules — Complete Summary (PUNKT)
+============================================================
+
+NLTK's sent_tokenize() does NOT simply split on ".", "?", "!".
+It uses the Punkt Unsupervised Sentence Tokenizer, which applies:
+- sentence-ending punctuation
+- abbreviation detection
+- statistical rules
+- capitalization checks
+- exception handling
+- language-specific patterns
+
+Below is the COMPLETE rule set in clean text format.
+
+------------------------------------------------------------
+1. Sentence-Ending Punctuation
+------------------------------------------------------------
+NLTK considers the following as POSSIBLE sentence boundaries:
+- .
+- ?
+- !
+- …
+- !?
+- ?!
+
+These do not always end a sentence — other rules confirm or reject.
+
+------------------------------------------------------------
+2. Abbreviation Detection
+------------------------------------------------------------
+Punkt contains a large trained list of abbreviations and BLOCKS splitting.
+
+Examples:
+- Dr.
+- Mr., Mrs., Ms.
+- Prof.
+- Capt.
+- etc.
+- e.g., i.e.
+- a.m., p.m.
+
+Effect:
+These DO NOT create sentence boundaries.
+
+------------------------------------------------------------
+3. Titles & Honorifics
+------------------------------------------------------------
+Words ending with a period but representing titles do NOT end sentences.
+
+Examples:
+- Gen.
+- Sen.
+- Col.
+- Hon.
+- Rev.
+- Gov.
+
+------------------------------------------------------------
+4. Numbers & Decimals
+------------------------------------------------------------
+Punkt avoids splitting after numerical periods.
+
+Examples:
+- 3.14
+- 4.0
+- 2.   (list numbering)
+- No. 5
+
+------------------------------------------------------------
+5. Acronyms With Periods
+------------------------------------------------------------
+Acronyms ending with periods are NOT treated as sentence boundaries.
+
+Examples:
+- U.S.
+- U.S.A.
+- P.T.O.
+- Ph.D.
+- M.B.A.
+
+------------------------------------------------------------
+6. URLs, Emails & Domains
+------------------------------------------------------------
+Periods inside web/technical addresses do NOT split sentences.
+
+Examples:
+- google.com
+- example.org/index.html
+- mymail@mail.com
+
+------------------------------------------------------------
+7. Ellipsis Handling (… and ...)
+------------------------------------------------------------
+Rules:
+- If ellipsis is followed by a capital letter → likely sentence end.
+- Otherwise → treated as internal punctuation.
+
+Examples:
+"I thought… Maybe it’s true."  → split
+"He was thinking... about life" → no split
+
+------------------------------------------------------------
+8. Capital Letter Check After Punctuation
+------------------------------------------------------------
+After a potential boundary (. ? !):
+- If next token starts with a CAPITAL letter → more likely a sentence start.
+
+Example:
+"He left. Then he returned."
+           ^ capital → new sentence
+
+------------------------------------------------------------
+9. Common Sentence Starters
+------------------------------------------------------------
+Punkt uses statistical data on typical sentence beginnings.
+
+Common starters:
+- Pronouns: He, She, It, They
+- Determiners: The, This, That
+- Conjunctions: But, And
+- Any Proper Noun / capitalized word
+
+Strengthens confidence of a boundary.
+
+------------------------------------------------------------
+10. Quotation-Aware Splitting
+------------------------------------------------------------
+Punkt correctly handles punctuation inside quotes.
+
+Example:
+He said, "Let's go home." Then he left.
+                           ^ split here
+
+------------------------------------------------------------
+11. Unicode & Non-English Sentence Boundaries
+------------------------------------------------------------
+Punkt recognizes language-specific punctuation.
+
+Examples:
+- Hindi danda:   ।
+- Arabic:        ؟
+- Chinese:       。 ！
+- Japanese:      。 ！
+
+------------------------------------------------------------
+12. Contextual Statistical Rules
+------------------------------------------------------------
+Punkt is an UNSUPERVISED model trained on large corpora.
+It learns:
+- how frequently a word ends sentences
+- which words are abbreviations
+- which words start sentences
+- probability patterns around boundaries
+
+This prevents errors like:
+"I met Sen. Paul today. It was productive."
+          ↑ Not a boundary
+
+------------------------------------------------------------
+SHORT OVERVIEW TABLE
+------------------------------------------------------------
+
+Rule Type                  | Trigger Example     | Notes
+-------------------------- | ------------------- | -------------------------
+Punctuation                | . ? ! …             | Possible boundaries only
+Abbreviations              | Dr., etc.           | Prevent splits
+Titles/Honorifics         | Sen., Col.          | Prevent splits
+Numbers/Decimals           | 3.14, 4.0           | Prevent splits
+Acronyms                  | U.S.A., Ph.D.       | Prevent splits
+URLs/Emails               | google.com          | Prevent splits
+Ellipsis                  | …                   | Split depends on context
+Capitalization Check      | . Then              | Confirms new sentence
+Sentence Starters         | He, She, The        | Supports boundary
+Quotation Handling        | "Hello."            | Correctly splits
+Unicode Punctuation       | । ؟ 。 ！           | Language aware
+Statistical Context       | word frequency     | Core of Punkt model
+
+============================================================
+END OF DOCUMENT
+============================================================

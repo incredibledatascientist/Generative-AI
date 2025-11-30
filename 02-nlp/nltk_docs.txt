@@ -1,0 +1,111 @@
+============================================================
+NLTK wordpunct_tokenize() — Complete Text Summary
+============================================================
+
+WORDPUNCT TOKENIZER (NLTK)
+--------------------------
+`wordpunct_tokenize()` splits text into:
+- word tokens
+- punctuation tokens
+- symbol tokens
+
+It separates EVERY punctuation mark from words.
+
+It is a very simple tokenizer based on regex splitting:
+Pattern:  \w+ | [^\w\s]+
+
+Meaning:
+- \w+          = word characters (letters, digits, underscore)
+- [^\w\s]+     = sequences of punctuation or symbols
+
+So punctuation and symbols become individual tokens.
+
+------------------------------------------------------------
+1. What it DOES
+------------------------------------------------------------
+- Splits words on punctuation
+- Splits contractions (I'm → I ' m)
+- Separates ALL punctuation into individual tokens
+- Breaks decimal numbers (5.99 → 5 . 99)
+- Breaks URLs and emails into multiple tokens
+- Splits hyphenated words
+
+------------------------------------------------------------
+2. Examples
+------------------------------------------------------------
+
+Example 1:
+Input:
+"Hello, world!"
+Output:
+['Hello', ',', 'world', '!']
+
+Example 2:
+"I'm learning NLP."
+Output:
+['I', "'", 'm', 'learning', 'NLP', '.']
+
+Example 3:
+"Email me at test.mail@example.com!"
+Output:
+['Email', 'me', 'at', 'test', '.', 'mail', '@', 'example', '.', 'com', '!']
+
+Example 4:
+"Cost is $5.99 only."
+Output:
+['Cost', 'is', '$', '5', '.', '99', 'only', '.']
+
+Example 5:
+"Well-known facts aren’t always true."
+Output:
+['Well', '-', 'known', 'facts', 'aren', "'", 't', 'always', 'true', '.']
+
+------------------------------------------------------------
+3. When to USE wordpunct_tokenize()
+------------------------------------------------------------
+Use when:
+- you want maximum splitting
+- you want every punctuation as a separate token
+- preparing raw/noisy text for deep preprocessing
+- training word-level models requiring clean token boundaries
+- analyzing punctuation patterns separately
+
+------------------------------------------------------------
+4. When NOT to use wordpunct_tokenize()
+------------------------------------------------------------
+Avoid when:
+- you want contractions preserved (“I'm” should stay one token)
+- you want decimal numbers or amounts intact (5.99)
+- you want URLs/emails kept together
+- you need smarter language-aware tokenization
+
+Use instead:
+- nltk.word_tokenize()       (Punkt + Treebank rules)
+- spaCy tokenizer            (best modern option)
+- Moses tokenizer            (for MT tasks)
+
+------------------------------------------------------------
+5. Comparison with other NLTK tokenizers
+------------------------------------------------------------
+
+Tokenizer               | Behavior
+------------------------|----------------------------------------
+wordpunct_tokenize      | Splits ALL punctuation into tokens
+word_tokenize           | Smarter; keeps "I'm" together
+sent_tokenize           | Splits text into sentences (not words)
+regexp_tokenize         | Custom regex tokenization
+TweetTokenizer          | For social media text
+WhitespaceTokenizer     | Splits only on spaces
+
+------------------------------------------------------------
+6. Summary (One-Liners)
+------------------------------------------------------------
+- wordpunct_tokenize splits on punctuation.
+- Characters like .,!?@#$%^&*() become separate tokens.
+- Contractions are broken apart.
+- URLs, emails, and decimals are split into multiple pieces.
+- Good for low-level preprocessing, bad for semantic tasks.
+
+============================================================
+END OF DOCUMENT
+============================================================
