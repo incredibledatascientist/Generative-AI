@@ -1,0 +1,147 @@
+🚀 Most Important Streamlit Functions
+
+📌 Layout & Text Elements
+--------------------------------
+st.title()                - Display the main title at the top of the page
+st.header()               - Large section header
+st.subheader()            - Sub-section header
+st.write()                - Display text, variables, DataFrames, markdown automatically
+st.markdown()             - Render raw Markdown content
+st.text()                 - Show plain text
+st.caption()              - Small caption text
+st.code()                 - Display formatted code blocks
+st.latex()                - Display LaTeX math expressions
+st.divider()              - Horizontal line divider
+
+🎛️ User Input Widgets
+--------------------------------
+st.text_input()           - Single-line text input
+st.text_area()            - Multi-line text box
+st.number_input()         - Numeric input
+st.date_input()           - Date picker
+st.time_input()           - Time picker
+st.selectbox()            - Dropdown with single selection
+st.multiselect()          - Multi-select dropdown
+st.checkbox()             - True/False checkbox
+st.radio()                - Radio button selection
+st.slider()               - Numeric slider
+st.button()               - Clickable button
+st.toggle()               - On/Off switch
+st.file_uploader()        - Upload files (PDF, images, CSV, audio, etc.)
+st.camera_input()         - Capture image from webcam
+
+🖼️ Displaying Media
+--------------------------------
+st.image()                - Show image
+st.video()                - Play video
+st.audio()                - Play audio
+
+📊 Charts & Data
+--------------------------------
+st.dataframe()            - Display interactive data tables
+st.table()                - Display static table
+st.metric()               - Show KPI like "Accuracy: 98%"
+st.json()                 - Pretty-print JSON
+st.plotly_chart()         - Show Plotly charts
+
+🔄 Forms (for grouping input actions)
+--------------------------------
+with st.form():           - Create a form container
+form.form_submit_button() - Button inside the form
+
+🎛️ Sidebar Elements
+--------------------------------
+st.sidebar.title()        - Title in sidebar
+st.sidebar.selectbox()    - Widgets inside sidebar
+st.sidebar.button()       - Sidebar button
+
+🔐 State Management
+--------------------------------
+st.session_state          - Store persistent values across user interactions
+Example:
+    st.session_state["history"] = []
+
+⚡ Progress, Status & Messages
+--------------------------------
+st.spinner()              - Show loading spinner
+st.progress()             - Show progress bar
+st.success()              - Green success message
+st.error()                - Red error message
+st.warning()              - Yellow warning message
+st.info()                 - Blue info message
+st.toast()                - Small notification popup
+st.status()               - Status container for step-by-step progress
+
+💾 Caching (Important for AI apps)
+--------------------------------
+@st.cache_data            - Cache function output (data, embeddings, pdf text)
+@st.cache_resource        - Cache heavy resources (models, DB connections)
+
+📄 Multipage Apps
+--------------------------------
+st.page_link()            - Link to pages in multi-page app
+
+Folder structure:
+    app.py
+    pages/
+        1_Page.py
+        2_Page.py
+
+🧩 Expanders, Tabs, Containers
+--------------------------------
+st.expander()             - Collapsible section
+st.tabs()                 - Create tabbed sections
+st.container()            - Create custom layout container
+st.columns()              - Divide page into columns
+
+📥 Download / Export
+--------------------------------
+st.download_button()      - Download files (text, PDFs, JSON, images)
+
+🔁 Experimental / Advanced
+--------------------------------
+st.experimental_rerun()          - Rerun the app programmatically
+st.experimental_fragment()       - Reusable UI fragments
+st.experimental_data_editor()    - Editable data table
+
+📊 Important Streamlit Chart & Data Functions (Not in previous list)
+--------------------------------------------------------------
+
+📌 Data Display
+st.dataframe()              - Interactive, scrollable data table
+st.table()                  - Static table display
+st.json()                   - Pretty-print JSON
+st.metric()                 - Show KPI indicators (e.g., “Score: 92%”)
+
+📈 Basic Built-In Charts
+st.line_chart()             - Plot quick line charts
+st.area_chart()             - Plot filled area charts
+st.bar_chart()              - Plot bar charts
+st.scatter_chart()          - Draw scatter plots (newer Streamlit versions)
+st.map()                    - Plot latitude/longitude data on a map
+
+📊 External Chart Libraries (Integrated Support)
+st.pyplot()                 - Render Matplotlib figures
+st.altair_chart()           - Render Altair charts
+st.plotly_chart()           - Render Plotly interactive charts
+st.vega_lite_chart()        - Render Vega-Lite charts
+st.bokeh_chart()            - Render Bokeh visualizations
+st.graphviz_chart()         - Render Graphviz diagrams (graphs, trees)
+
+📦 Helpers for Data/Charts
+st.file_uploader()          - Upload CSV/Excel/JSON for plotting
+st.download_button()        - Download chart data or images
+st.cache_data               - Cache expensive data processing
+
+
+⭐ This covers 99% of Streamlit usage in Gen-AI apps
+
+These functions are exactly what you’ll use for:
+- Chatbot interfaces
+- PDF / file upload + RAG apps
+- Multi-page dashboards
+- LLM streaming UI
+- Image/Audio generation apps
+- Code assistants
+- Knowledge-base chatbots
+- Data apps + analytics dashboards
